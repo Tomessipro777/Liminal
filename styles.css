@@ -1,0 +1,146 @@
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #000000;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.brand-intro {
+  opacity: 0;
+  transform: scale(0.95);
+  animation: introBrandReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes introBrandReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+    letter-spacing: 0.32em;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    letter-spacing: 0.4em;
+  }
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.72);
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #ffffff;
+}
+
+.language-toggle {
+  color: rgba(255, 255, 255, 0.38);
+  transition:
+    color 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.language-toggle:hover,
+.language-toggle:focus-visible,
+.language-toggle.is-active {
+  color: #ffffff;
+}
+
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.1));
+}
+
+.hero-frame,
+.product-card {
+  position: relative;
+}
+
+.hero-image {
+  transition: transform 1.6s ease;
+}
+
+.hero-frame:hover .hero-image {
+  transform: scale(1.03);
+}
+
+.product-card {
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.45s ease,
+    border-color 0.45s ease,
+    background-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 24px 70px rgba(255, 255, 255, 0.04);
+}
+
+.product-image-wrap {
+  overflow: hidden;
+  background: #090909;
+}
+
+.product-image {
+  height: 20rem;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.75s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.06);
+}
+
+.cart-action {
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.cart-action:hover,
+.cart-action:focus-visible {
+  transform: translateY(-2px);
+}
+
+.cart-action.is-added {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .product-image {
+    height: 18rem;
+  }
+}
